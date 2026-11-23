@@ -1,0 +1,6 @@
+*.o
+/tunnat
+/natctl
+/netcfg
+/ctbench
+/tests/unit_tests
