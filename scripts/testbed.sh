@@ -10,6 +10,7 @@
 #        sudo scripts/testbed.sh lan|wan CMD... run a command inside a namespace
 #
 # Uses iproute2 when present, otherwise the bundled ./netcfg helper.
+# Works on glibc and busybox (Alpine) systems and inside LXC containers.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -20,30 +21,62 @@ LAN_HOST=192.168.1.10/24
 WAN_HOST=203.0.113.2/24
 have_ip() { command -v ip >/dev/null 2>&1; }
 
+# A namespace is normally made persistent with a bind mount (/run/netns/NAME),
+# which is what `ip netns add` does. Inside containers AppArmor often forbids
+# that mount (Proxmox LXC: "Bind /proc/self/ns/net -> /run/netns/x failed:
+# Permission denied"), so we fall back to a namespace held open by a sleeping
+# process and a symlink /run/netns/NAME -> /proc/PID/ns/net. tunnat and nsenter
+# only open() the path, so both kinds work the same. TESTBED_NOMOUNT=1 forces
+# the fallback.
 mkns() {
-    if have_ip; then
-        ip netns add "$1"
-    else
-        mkdir -p /run/netns
-        touch "/run/netns/$1"
-        unshare --net="/run/netns/$1" true
+    local ns=$1
+    mkdir -p /run/netns
+    if [ "${TESTBED_NOMOUNT:-0}" != 1 ]; then
+        if have_ip; then
+            ip netns add "$ns" 2>/dev/null && return 0
+        else
+            touch "/run/netns/$ns"
+            unshare --net="/run/netns/$ns" true 2>/dev/null && return 0
+        fi
+        umount "/run/netns/$ns" 2>/dev/null || true
+        rm -f "/run/netns/$ns"
+        echo "note: cannot bind-mount network namespaces here; using process-held namespaces" >&2
     fi
+    unshare -n sleep 1000000000 &
+    local pid=$!
+    for _ in $(seq 50); do
+        [ "$(readlink /proc/$pid/ns/net 2>/dev/null)" != "$(readlink /proc/self/ns/net)" ] && break
+        sleep 0.05
+    done
+    ln -sfn "/proc/$pid/ns/net" "/run/netns/$ns"
+    echo "$pid" >"/run/netns/.$ns.pid"
 }
 
 delns() {
-    [ -e "/run/netns/$1" ] || return 0
-    if have_ip; then ip netns del "$1"; else umount "/run/netns/$1" 2>/dev/null || true; rm -f "/run/netns/$1"; fi
+    local ns=$1
+    if [ -L "/run/netns/$ns" ]; then
+        kill "$(cat "/run/netns/.$ns.pid" 2>/dev/null)" 2>/dev/null || true
+        rm -f "/run/netns/$ns" "/run/netns/.$ns.pid"
+        return 0
+    fi
+    [ -e "/run/netns/$ns" ] || return 0
+    if have_ip; then ip netns del "$ns" 2>/dev/null || true; fi
+    umount "/run/netns/$ns" 2>/dev/null || true
+    rm -f "/run/netns/$ns"
 }
 
 inns() { local ns=$1; shift; nsenter --net="/run/netns/$ns" "$@"; }
 
+# Configure an interface inside a namespace. We enter with nsenter and run
+# plain `ip` there: `ip -n` would also try to remount /sys, which containers
+# may forbid as well.
 nscfg() { # ns cmd if [arg]
     local ns=$1 cmd=$2 ifc=$3 arg=${4:-}
     if have_ip; then
         case $cmd in
-            up) ip -n "$ns" link set "$ifc" up ;;
-            addr) ip -n "$ns" addr add "$arg" dev "$ifc"; ip -n "$ns" link set "$ifc" up ;;
-            route) ip -n "$ns" route add "$arg" dev "$ifc" ;;
+            up) inns "$ns" ip link set "$ifc" up ;;
+            addr) inns "$ns" ip addr add "$arg" dev "$ifc"; inns "$ns" ip link set "$ifc" up ;;
+            route) inns "$ns" ip route add "$arg" dev "$ifc" ;;
         esac
     else
         inns "$ns" ./netcfg "$cmd" "$ifc" ${arg:+"$arg"}

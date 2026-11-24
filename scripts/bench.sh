@@ -20,7 +20,7 @@ trap cleanup EXIT
 scripts/testbed.sh down >/dev/null 2>&1
 make -s all ctbench || exit 1
 mkdir -p "$OUT" "$RUN/www"
-head -c 200M /dev/zero >"$RUN/www/200M.bin"
+dd if=/dev/zero of="$RUN/www/200M.bin" bs=1048576 count=200 2>/dev/null
 sed 's|^log_level .*|log_level warn|; s|^ctl_socket .*|ctl_socket /run/tunnat-bench.sock|' conf/testbed.conf >"$RUN/bench.conf"
 scripts/testbed.sh up "$RUN/bench.conf" >/dev/null || exit 1
 W python3 tests/httpd.py 203.0.113.2 80 "$RUN/www" >/dev/null 2>&1 &

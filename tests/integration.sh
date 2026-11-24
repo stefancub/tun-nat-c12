@@ -35,8 +35,8 @@ cp tests/integration.conf "$CONF"
 # test content
 echo "hello from the internet" >"$RUN/www-wan/index.html"
 echo "hello from inside the lan" >"$RUN/www-lan/index.html"
-head -c 50M /dev/urandom >"$RUN/www-wan/big.bin"
-head -c 3M /dev/urandom >"$RUN/ftp/file.bin"
+dd if=/dev/urandom of="$RUN/www-wan/big.bin" bs=1048576 count=50 2>/dev/null
+dd if=/dev/urandom of="$RUN/ftp/file.bin" bs=1048576 count=3 2>/dev/null
 BIG_SHA=$(sha256sum "$RUN/www-wan/big.bin" | cut -d' ' -f1)
 FTP_SHA=$(sha256sum "$RUN/ftp/file.bin" | cut -d' ' -f1)
 
@@ -152,11 +152,17 @@ if ctl conntrack | grep -q "dport=7777"; then
 else
     bad "UDP timeout" "entry never created"
 fi
-for i in $(seq 1 200); do L curl -s -o /dev/null --max-time 3 http://203.0.113.2/index.html; done
+okc=0
+for i in $(seq 1 200); do
+    L curl -s -o /dev/null --max-time 3 http://203.0.113.2/index.html && okc=$((okc + 1))
+done
 n=$(ctl conntrack | tail -1 | awk '{print $1}')
-[ "$n" -ge 200 ] && ok "200 sequential HTTP connections tracked at once ($n entries)" || bad "many connections" "$n"
-ports=$(ctl conntrack | grep -c "dst=203.0.113.1 sport=80 dport=")
-[ "$ports" -ge 200 ] && ok "each connection got its own public port" || bad "unique ports" "$ports"
+[ "$okc" -eq 200 ] && ok "200 sequential HTTP connections through the NAT ($n entries tracked)" || bad "many connections" "$okc/200 succeeded"
+# A client port still in TIME_WAIT may be reused by the client kernel; the gateway then
+# reuses that entry, so entries can be fewer than connections. What must hold is that no
+# public port is mapped to two different connections towards the same server.
+dups=$(ctl conntrack | grep -o "dst=203.0.113.1 sport=80 dport=[0-9]*" | sort | uniq -d | wc -l)
+[ "$dups" -eq 0 ] && ok "no public port is shared by two connections" || bad "unique ports" "$dups duplicates"
 
 echo "== statistics"
 ctl stats | tee "$RUN/stats.txt" | sed 's/^/      /'

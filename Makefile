@@ -29,8 +29,10 @@ test: tests/unit_tests
 	./tests/unit_tests
 
 # Integration tests: real traffic through the gateway in network namespaces (root).
+SUDO = $(if $(filter 0,$(shell id -u)),,sudo)
+
 integration: all
-	sudo ./tests/integration.sh
+	$(SUDO) ./tests/integration.sh
 
 install: all
 	install -d $(DESTDIR)$(PREFIX)/sbin $(DESTDIR)$(PREFIX)/bin
