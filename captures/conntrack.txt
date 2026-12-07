@@ -1,0 +1,8 @@
+PROTO STATE          TTL  ORIGINAL  |  REPLY  [NAT] counters flags
+tcp   TIME_WAIT     119s  src=192.168.1.10 dst=203.0.113.2 sport=34986 dport=21  |  src=203.0.113.2 dst=203.0.113.1 sport=21 dport=40001  [SNAT] pkts=10/9 bytes=600/617 [ASSURED] id=7
+tcp   TIME_WAIT     117s  src=203.0.113.2 dst=203.0.113.1 sport=20 dport=45613  |  src=192.168.1.10 dst=203.0.113.2 sport=45613 dport=20  [DNAT] pkts=5/3 bytes=289/164 [ASSURED] [RELATED master=4] id=6
+tcp   TIME_WAIT     117s  src=192.168.1.10 dst=203.0.113.2 sport=34982 dport=21  |  src=203.0.113.2 dst=203.0.113.1 sport=21 dport=40000  [SNAT] pkts=12/12 bytes=709/802 [ASSURED] [FTP-ALG] [SEQADJ -1/+0] id=4
+tcp   TIME_WAIT     111s  src=203.0.113.2 dst=203.0.113.1 sport=59954 dport=8080  |  src=192.168.1.10 dst=203.0.113.2 sport=80 dport=59954  [DNAT] pkts=7/6 bytes=462/532 [ASSURED] id=3
+icmp  REPLIED        19s  src=192.168.1.10 dst=203.0.113.2 id=1873  |  src=203.0.113.2 dst=203.0.113.1 id=1873  [SNAT] pkts=3/3 bytes=123/123 id=2
+tcp   TIME_WAIT     107s  src=192.168.1.10 dst=203.0.113.2 sport=50008 dport=80  |  src=203.0.113.2 dst=203.0.113.1 sport=80 dport=50008  [SNAT] pkts=6/6 bytes=405/530 [ASSURED] id=1
+6 connection(s)

@@ -1,0 +1,192 @@
+=== 01-snat-http (lan side: tun-lan)
+19:45:06.363036 IP 192.168.1.10.50008 > 203.0.113.2.80: Flags [S], seq 3642314032, win 64240, options [mss 1460,sackOK,TS val 697764247 ecr 0,nop,wscale 10], length 0
+19:45:06.363162 IP 203.0.113.2.80 > 192.168.1.10.50008: Flags [S.], seq 3850076384, ack 3642314033, win 65160, options [mss 1460,sackOK,TS val 154165466 ecr 697764247,nop,wscale 10], length 0
+19:45:06.363178 IP 192.168.1.10.50008 > 203.0.113.2.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 697764247 ecr 154165466], length 0
+19:45:06.363212 IP 192.168.1.10.50008 > 203.0.113.2.80: Flags [P.], seq 1:86, ack 1, win 63, options [nop,nop,TS val 697764247 ecr 154165466], length 85: HTTP: GET /index.html HTTP/1.1
+19:45:06.363273 IP 203.0.113.2.80 > 192.168.1.10.50008: Flags [.], ack 86, win 64, options [nop,nop,TS val 154165466 ecr 697764247], length 0
+19:45:06.364612 IP 203.0.113.2.80 > 192.168.1.10.50008: Flags [P.], seq 1:187, ack 86, win 64, options [nop,nop,TS val 154165467 ecr 697764247], length 186: HTTP: HTTP/1.0 200 OK
+19:45:06.364623 IP 192.168.1.10.50008 > 203.0.113.2.80: Flags [.], ack 187, win 63, options [nop,nop,TS val 697764248 ecr 154165467], length 0
+19:45:06.364675 IP 203.0.113.2.80 > 192.168.1.10.50008: Flags [P.], seq 187:211, ack 86, win 64, options [nop,nop,TS val 154165467 ecr 697764248], length 24: HTTP
+19:45:06.364679 IP 192.168.1.10.50008 > 203.0.113.2.80: Flags [.], ack 211, win 63, options [nop,nop,TS val 697764248 ecr 154165467], length 0
+19:45:06.364736 IP 203.0.113.2.80 > 192.168.1.10.50008: Flags [F.], seq 211, ack 86, win 64, options [nop,nop,TS val 154165467 ecr 697764248], length 0
+19:45:06.364760 IP 192.168.1.10.50008 > 203.0.113.2.80: Flags [F.], seq 86, ack 212, win 63, options [nop,nop,TS val 697764248 ecr 154165467], length 0
+19:45:06.364800 IP 203.0.113.2.80 > 192.168.1.10.50008: Flags [.], ack 87, win 64, options [nop,nop,TS val 154165467 ecr 697764248], length 0
+
+=== 01-snat-http (wan side: tun-wan)
+19:45:06.363126 IP 203.0.113.1.50008 > 203.0.113.2.80: Flags [S], seq 3642314032, win 64240, options [mss 1460,sackOK,TS val 697764247 ecr 0,nop,wscale 10], length 0
+19:45:06.363151 IP 203.0.113.2.80 > 203.0.113.1.50008: Flags [S.], seq 3850076384, ack 3642314033, win 65160, options [mss 1460,sackOK,TS val 154165466 ecr 697764247,nop,wscale 10], length 0
+19:45:06.363185 IP 203.0.113.1.50008 > 203.0.113.2.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 697764247 ecr 154165466], length 0
+19:45:06.363262 IP 203.0.113.1.50008 > 203.0.113.2.80: Flags [P.], seq 1:86, ack 1, win 63, options [nop,nop,TS val 697764247 ecr 154165466], length 85: HTTP: GET /index.html HTTP/1.1
+19:45:06.363267 IP 203.0.113.2.80 > 203.0.113.1.50008: Flags [.], ack 86, win 64, options [nop,nop,TS val 154165466 ecr 697764247], length 0
+19:45:06.364592 IP 203.0.113.2.80 > 203.0.113.1.50008: Flags [P.], seq 1:187, ack 86, win 64, options [nop,nop,TS val 154165467 ecr 697764247], length 186: HTTP: HTTP/1.0 200 OK
+19:45:06.364631 IP 203.0.113.1.50008 > 203.0.113.2.80: Flags [.], ack 187, win 63, options [nop,nop,TS val 697764248 ecr 154165467], length 0
+19:45:06.364639 IP 203.0.113.2.80 > 203.0.113.1.50008: Flags [P.], seq 187:211, ack 86, win 64, options [nop,nop,TS val 154165467 ecr 697764248], length 24: HTTP
+19:45:06.364685 IP 203.0.113.1.50008 > 203.0.113.2.80: Flags [.], ack 211, win 63, options [nop,nop,TS val 697764248 ecr 154165467], length 0
+19:45:06.364716 IP 203.0.113.2.80 > 203.0.113.1.50008: Flags [F.], seq 211, ack 86, win 64, options [nop,nop,TS val 154165467 ecr 697764248], length 0
+19:45:06.364776 IP 203.0.113.1.50008 > 203.0.113.2.80: Flags [F.], seq 86, ack 212, win 63, options [nop,nop,TS val 697764248 ecr 154165467], length 0
+19:45:06.364782 IP 203.0.113.2.80 > 203.0.113.1.50008: Flags [.], ack 87, win 64, options [nop,nop,TS val 154165467 ecr 697764248], length 0
+
+=== 02-icmp-echo (lan side: tun-lan)
+19:45:08.458088 IP 192.168.1.10 > 203.0.113.2: ICMP echo request, id 1873, seq 0, length 21
+19:45:08.458240 IP 203.0.113.2 > 192.168.1.10: ICMP echo reply, id 1873, seq 0, length 21
+19:45:08.458287 IP 192.168.1.10 > 203.0.113.2: ICMP echo request, id 1873, seq 1, length 21
+19:45:08.458313 IP 203.0.113.2 > 192.168.1.10: ICMP echo reply, id 1873, seq 1, length 21
+19:45:08.458408 IP 192.168.1.10 > 203.0.113.2: ICMP echo request, id 1873, seq 2, length 21
+19:45:08.458434 IP 203.0.113.2 > 192.168.1.10: ICMP echo reply, id 1873, seq 2, length 21
+
+=== 02-icmp-echo (wan side: tun-wan)
+19:45:08.458203 IP 203.0.113.1 > 203.0.113.2: ICMP echo request, id 1873, seq 0, length 21
+19:45:08.458227 IP 203.0.113.2 > 203.0.113.1: ICMP echo reply, id 1873, seq 0, length 21
+19:45:08.458301 IP 203.0.113.1 > 203.0.113.2: ICMP echo request, id 1873, seq 1, length 21
+19:45:08.458305 IP 203.0.113.2 > 203.0.113.1: ICMP echo reply, id 1873, seq 1, length 21
+19:45:08.458421 IP 203.0.113.1 > 203.0.113.2: ICMP echo request, id 1873, seq 2, length 21
+19:45:08.458426 IP 203.0.113.2 > 203.0.113.1: ICMP echo reply, id 1873, seq 2, length 21
+
+=== 03-portforward (lan side: tun-lan)
+19:45:10.532388 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [S], seq 1209213092, win 64240, options [mss 1460,sackOK,TS val 3614758411 ecr 0,nop,wscale 10], length 0
+19:45:10.532412 IP 192.168.1.10.80 > 203.0.113.2.59954: Flags [S.], seq 930552686, ack 1209213093, win 65160, options [mss 1460,sackOK,TS val 3102602691 ecr 3614758411,nop,wscale 10], length 0
+19:45:10.532538 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 3614758411 ecr 3102602691], length 0
+19:45:10.532565 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 3614758411 ecr 3102602691], length 90: HTTP: GET /index.html HTTP/1.1
+19:45:10.532572 IP 192.168.1.10.80 > 203.0.113.2.59954: Flags [.], ack 91, win 64, options [nop,nop,TS val 3102602691 ecr 3614758411], length 0
+19:45:10.534371 IP 192.168.1.10.80 > 203.0.113.2.59954: Flags [P.], seq 1:187, ack 91, win 64, options [nop,nop,TS val 3102602693 ecr 3614758411], length 186: HTTP: HTTP/1.0 200 OK
+19:45:10.534475 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [.], ack 187, win 63, options [nop,nop,TS val 3614758413 ecr 3102602693], length 0
+19:45:10.534485 IP 192.168.1.10.80 > 203.0.113.2.59954: Flags [P.], seq 187:213, ack 91, win 64, options [nop,nop,TS val 3102602693 ecr 3614758413], length 26: HTTP
+19:45:10.534521 IP 192.168.1.10.80 > 203.0.113.2.59954: Flags [F.], seq 213, ack 91, win 64, options [nop,nop,TS val 3102602693 ecr 3614758413], length 0
+19:45:10.535509 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [.], ack 213, win 63, options [nop,nop,TS val 3614758413 ecr 3102602693], length 0
+19:45:10.535516 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [F.], seq 91, ack 213, win 63, options [nop,nop,TS val 3614758413 ecr 3102602693], length 0
+19:45:10.535518 IP 192.168.1.10.80 > 203.0.113.2.59954: Flags [.], ack 92, win 64, options [nop,nop,TS val 3102602694 ecr 3614758413], length 0
+19:45:10.535522 IP 203.0.113.2.59954 > 192.168.1.10.80: Flags [.], ack 214, win 63, options [nop,nop,TS val 3614758414 ecr 3102602693], length 0
+
+=== 03-portforward (wan side: tun-wan)
+19:45:10.532277 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [S], seq 1209213092, win 64240, options [mss 1460,sackOK,TS val 3614758411 ecr 0,nop,wscale 10], length 0
+19:45:10.532424 IP 203.0.113.1.8080 > 203.0.113.2.59954: Flags [S.], seq 930552686, ack 1209213093, win 65160, options [mss 1460,sackOK,TS val 3102602691 ecr 3614758411,nop,wscale 10], length 0
+19:45:10.532442 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 3614758411 ecr 3102602691], length 0
+19:45:10.532495 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 3614758411 ecr 3102602691], length 90: HTTP: GET /index.html HTTP/1.1
+19:45:10.532579 IP 203.0.113.1.8080 > 203.0.113.2.59954: Flags [.], ack 91, win 64, options [nop,nop,TS val 3102602691 ecr 3614758411], length 0
+19:45:10.534400 IP 203.0.113.1.8080 > 203.0.113.2.59954: Flags [P.], seq 1:187, ack 91, win 64, options [nop,nop,TS val 3102602693 ecr 3614758411], length 186: HTTP: HTTP/1.0 200 OK
+19:45:10.534419 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 3614758413 ecr 3102602693], length 0
+19:45:10.534494 IP 203.0.113.1.8080 > 203.0.113.2.59954: Flags [P.], seq 187:213, ack 91, win 64, options [nop,nop,TS val 3102602693 ecr 3614758413], length 26: HTTP
+19:45:10.534501 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [.], ack 213, win 63, options [nop,nop,TS val 3614758413 ecr 3102602693], length 0
+19:45:10.534549 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [F.], seq 91, ack 213, win 63, options [nop,nop,TS val 3614758413 ecr 3102602693], length 0
+19:45:10.535492 IP 203.0.113.1.8080 > 203.0.113.2.59954: Flags [F.], seq 213, ack 91, win 64, options [nop,nop,TS val 3102602693 ecr 3614758413], length 0
+19:45:10.535500 IP 203.0.113.2.59954 > 203.0.113.1.8080: Flags [.], ack 214, win 63, options [nop,nop,TS val 3614758414 ecr 3102602693], length 0
+19:45:10.535538 IP 203.0.113.1.8080 > 203.0.113.2.59954: Flags [.], ack 92, win 64, options [nop,nop,TS val 3102602694 ecr 3614758413], length 0
+
+=== 04-firewall (lan side: tun-lan)
+19:45:12.634074 IP 192.168.1.10.35766 > 203.0.113.2.25: Flags [S], seq 1692714342, win 64240, options [mss 1460,sackOK,TS val 2634066113 ecr 0,nop,wscale 10], length 0
+19:45:12.634152 IP 192.168.1.1 > 192.168.1.10: ICMP host 203.0.113.2 unreachable - admin prohibited filter, length 68
+19:45:12.674530 IP 192.168.1.10.58826 > 203.0.113.2.23: Flags [S], seq 1751090657, win 64240, options [mss 1460,sackOK,TS val 1986282033 ecr 0,nop,wscale 10], length 0
+19:45:13.734989 IP 192.168.1.10.58826 > 203.0.113.2.23: Flags [S], seq 1751090657, win 64240, options [mss 1460,sackOK,TS val 1986283094 ecr 0,nop,wscale 10], length 0
+
+=== 04-firewall (wan side: tun-wan)
+
+=== 05-ftp-active-alg (lan side: tun-lan)
+19:45:16.793282 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [S], seq 1101267259, win 64240, options [mss 1460,sackOK,TS val 925454882 ecr 0,nop,wscale 10], length 0
+19:45:16.793411 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [S.], seq 3132199220, ack 1101267260, win 65160, options [mss 1460,sackOK,TS val 857192595 ecr 925454882,nop,wscale 10], length 0
+19:45:16.793426 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [.], ack 1, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 0
+19:45:16.793744 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 1:29, ack 1, win 64, options [nop,nop,TS val 857192595 ecr 925454882], length 28: FTP: 220 tunnat test ftpd ready
+19:45:16.793753 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [.], ack 29, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 0
+19:45:16.793787 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [P.], seq 1:12, ack 29, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 11: FTP: USER test
+19:45:16.793809 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [.], ack 12, win 64, options [nop,nop,TS val 857192595 ecr 925454882], length 0
+19:45:16.793889 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 29:52, ack 12, win 64, options [nop,nop,TS val 857192595 ecr 925454882], length 23: FTP: 331 Password required
+19:45:16.793913 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [P.], seq 12:23, ack 52, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 11: FTP: PASS test
+19:45:16.794003 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 52:67, ack 23, win 64, options [nop,nop,TS val 857192596 ecr 925454882], length 15: FTP: 230 Logged in
+19:45:16.794039 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [P.], seq 23:31, ack 67, win 63, options [nop,nop,TS val 925454883 ecr 857192596], length 8: FTP: TYPE I
+19:45:16.794144 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 67:81, ack 31, win 64, options [nop,nop,TS val 857192596 ecr 925454883], length 14: FTP: 200 Type set
+19:45:16.794232 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [P.], seq 31:57, ack 81, win 63, options [nop,nop,TS val 925454883 ecr 857192596], length 26: FTP: PORT 192,168,1,10,178,45
+19:45:16.794417 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 81:110, ack 57, win 64, options [nop,nop,TS val 857192596 ecr 925454883], length 29: FTP: 200 PORT command successful
+19:45:16.794449 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [P.], seq 57:72, ack 110, win 63, options [nop,nop,TS val 925454883 ecr 857192596], length 15: FTP: RETR file.txt
+19:45:16.794618 IP 203.0.113.2.20 > 192.168.1.10.45613: Flags [S], seq 1727994617, win 64240, options [mss 1460,sackOK,TS val 3246958919 ecr 0,nop,wscale 10], length 0
+19:45:16.794626 IP 192.168.1.10.45613 > 203.0.113.2.20: Flags [S.], seq 1679229719, ack 1727994618, win 65160, options [mss 1460,sackOK,TS val 4273213770 ecr 3246958919,nop,wscale 10], length 0
+19:45:16.794644 IP 203.0.113.2.20 > 192.168.1.10.45613: Flags [.], ack 1, win 63, options [nop,nop,TS val 3246958919 ecr 4273213770], length 0
+19:45:16.794683 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 110:139, ack 72, win 64, options [nop,nop,TS val 857192596 ecr 925454883], length 29: FTP: 150 Opening data connection
+19:45:16.794755 IP 203.0.113.2.20 > 192.168.1.10.45613: Flags [P.], seq 1:22, ack 1, win 63, options [nop,nop,TS val 3246958919 ecr 4273213770], length 21
+19:45:16.794760 IP 192.168.1.10.45613 > 203.0.113.2.20: Flags [.], ack 22, win 64, options [nop,nop,TS val 4273213770 ecr 3246958919], length 0
+19:45:16.794791 IP 203.0.113.2.20 > 192.168.1.10.45613: Flags [F.], seq 22, ack 1, win 63, options [nop,nop,TS val 3246958919 ecr 4273213770], length 0
+19:45:16.795057 IP 192.168.1.10.45613 > 203.0.113.2.20: Flags [F.], seq 1, ack 23, win 64, options [nop,nop,TS val 4273213771 ecr 3246958919], length 0
+19:45:16.795107 IP 203.0.113.2.20 > 192.168.1.10.45613: Flags [.], ack 2, win 63, options [nop,nop,TS val 3246958920 ecr 4273213771], length 0
+19:45:16.834994 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [.], ack 139, win 63, options [nop,nop,TS val 925454924 ecr 857192596], length 0
+19:45:16.835681 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 139:162, ack 72, win 64, options [nop,nop,TS val 857192637 ecr 925454924], length 23: FTP: 226 Transfer complete
+19:45:16.835691 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [.], ack 162, win 63, options [nop,nop,TS val 925454924 ecr 857192637], length 0
+19:45:16.835774 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [P.], seq 72:78, ack 162, win 63, options [nop,nop,TS val 925454924 ecr 857192637], length 6: FTP: QUIT
+19:45:16.835896 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [P.], seq 162:171, ack 78, win 64, options [nop,nop,TS val 857192637 ecr 925454924], length 9: FTP: 221 Bye
+19:45:16.835944 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [F.], seq 171, ack 78, win 64, options [nop,nop,TS val 857192637 ecr 925454924], length 0
+19:45:16.835969 IP 192.168.1.10.34982 > 203.0.113.2.21: Flags [F.], seq 78, ack 172, win 63, options [nop,nop,TS val 925454925 ecr 857192637], length 0
+19:45:16.836021 IP 203.0.113.2.21 > 192.168.1.10.34982: Flags [.], ack 79, win 64, options [nop,nop,TS val 857192638 ecr 925454925], length 0
+
+=== 05-ftp-active-alg (wan side: tun-wan)
+19:45:16.793377 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [S], seq 1101267259, win 64240, options [mss 1460,sackOK,TS val 925454882 ecr 0,nop,wscale 10], length 0
+19:45:16.793401 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [S.], seq 3132199220, ack 1101267260, win 65160, options [mss 1460,sackOK,TS val 857192595 ecr 925454882,nop,wscale 10], length 0
+19:45:16.793433 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [.], ack 1, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 0
+19:45:16.793728 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 1:29, ack 1, win 64, options [nop,nop,TS val 857192595 ecr 925454882], length 28: FTP: 220 tunnat test ftpd ready
+19:45:16.793760 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [.], ack 29, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 0
+19:45:16.793796 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [P.], seq 1:12, ack 29, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 11: FTP: USER test
+19:45:16.793803 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [.], ack 12, win 64, options [nop,nop,TS val 857192595 ecr 925454882], length 0
+19:45:16.793880 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 29:52, ack 12, win 64, options [nop,nop,TS val 857192595 ecr 925454882], length 23: FTP: 331 Password required
+19:45:16.793922 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [P.], seq 12:23, ack 52, win 63, options [nop,nop,TS val 925454882 ecr 857192595], length 11: FTP: PASS test
+19:45:16.793993 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 52:67, ack 23, win 64, options [nop,nop,TS val 857192596 ecr 925454882], length 15: FTP: 230 Logged in
+19:45:16.794072 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [P.], seq 23:31, ack 67, win 63, options [nop,nop,TS val 925454883 ecr 857192596], length 8: FTP: TYPE I
+19:45:16.794134 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 67:81, ack 31, win 64, options [nop,nop,TS val 857192596 ecr 925454883], length 14: FTP: 200 Type set
+19:45:16.794272 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [P.], seq 31:56, ack 81, win 63, options [nop,nop,TS val 925454883 ecr 857192596], length 25: FTP: PORT 203,0,113,1,178,45
+19:45:16.794408 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 81:110, ack 56, win 64, options [nop,nop,TS val 857192596 ecr 925454883], length 29: FTP: 200 PORT command successful
+19:45:16.794457 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [P.], seq 56:71, ack 110, win 63, options [nop,nop,TS val 925454883 ecr 857192596], length 15: FTP: RETR file.txt
+19:45:16.794586 IP 203.0.113.2.20 > 203.0.113.1.45613: Flags [S], seq 1727994617, win 64240, options [mss 1460,sackOK,TS val 3246958919 ecr 0,nop,wscale 10], length 0
+19:45:16.794633 IP 203.0.113.1.45613 > 203.0.113.2.20: Flags [S.], seq 1679229719, ack 1727994618, win 65160, options [mss 1460,sackOK,TS val 4273213770 ecr 3246958919,nop,wscale 10], length 0
+19:45:16.794638 IP 203.0.113.2.20 > 203.0.113.1.45613: Flags [.], ack 1, win 63, options [nop,nop,TS val 3246958919 ecr 4273213770], length 0
+19:45:16.794668 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 110:139, ack 71, win 64, options [nop,nop,TS val 857192596 ecr 925454883], length 29: FTP: 150 Opening data connection
+19:45:16.794737 IP 203.0.113.2.20 > 203.0.113.1.45613: Flags [P.], seq 1:22, ack 1, win 63, options [nop,nop,TS val 3246958919 ecr 4273213770], length 21
+19:45:16.794766 IP 203.0.113.1.45613 > 203.0.113.2.20: Flags [.], ack 22, win 64, options [nop,nop,TS val 4273213770 ecr 3246958919], length 0
+19:45:16.794775 IP 203.0.113.2.20 > 203.0.113.1.45613: Flags [F.], seq 22, ack 1, win 63, options [nop,nop,TS val 3246958919 ecr 4273213770], length 0
+19:45:16.795077 IP 203.0.113.1.45613 > 203.0.113.2.20: Flags [F.], seq 1, ack 23, win 64, options [nop,nop,TS val 4273213771 ecr 3246958919], length 0
+19:45:16.795087 IP 203.0.113.2.20 > 203.0.113.1.45613: Flags [.], ack 2, win 63, options [nop,nop,TS val 3246958920 ecr 4273213771], length 0
+19:45:16.835655 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [.], ack 139, win 63, options [nop,nop,TS val 925454924 ecr 857192596], length 0
+19:45:16.835671 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 139:162, ack 71, win 64, options [nop,nop,TS val 857192637 ecr 925454924], length 23: FTP: 226 Transfer complete
+19:45:16.835697 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [.], ack 162, win 63, options [nop,nop,TS val 925454924 ecr 857192637], length 0
+19:45:16.835790 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [P.], seq 71:77, ack 162, win 63, options [nop,nop,TS val 925454924 ecr 857192637], length 6: FTP: QUIT
+19:45:16.835887 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [P.], seq 162:171, ack 77, win 64, options [nop,nop,TS val 857192637 ecr 925454924], length 9: FTP: 221 Bye
+19:45:16.835930 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [F.], seq 171, ack 77, win 64, options [nop,nop,TS val 857192637 ecr 925454924], length 0
+19:45:16.835993 IP 203.0.113.1.40000 > 203.0.113.2.21: Flags [F.], seq 77, ack 172, win 63, options [nop,nop,TS val 925454925 ecr 857192637], length 0
+19:45:16.836003 IP 203.0.113.2.21 > 203.0.113.1.40000: Flags [.], ack 78, win 64, options [nop,nop,TS val 857192638 ecr 925454925], length 0
+
+=== 06-ftp-active-noalg (lan side: tun-lan)
+19:45:18.959765 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [S], seq 3313435178, win 64240, options [mss 1460,sackOK,TS val 4198933756 ecr 0,nop,wscale 10], length 0
+19:45:18.959921 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [S.], seq 1377910570, ack 3313435179, win 65160, options [mss 1460,sackOK,TS val 1289102225 ecr 4198933756,nop,wscale 10], length 0
+19:45:18.959944 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [.], ack 1, win 63, options [nop,nop,TS val 4198933756 ecr 1289102225], length 0
+19:45:18.961038 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [P.], seq 1:29, ack 1, win 64, options [nop,nop,TS val 1289102226 ecr 4198933756], length 28: FTP: 220 tunnat test ftpd ready
+19:45:18.961066 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [.], ack 29, win 63, options [nop,nop,TS val 4198933758 ecr 1289102226], length 0
+19:45:18.961146 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [P.], seq 1:12, ack 29, win 63, options [nop,nop,TS val 4198933758 ecr 1289102226], length 11: FTP: USER test
+19:45:18.961205 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [.], ack 12, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 0
+19:45:18.961370 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [P.], seq 29:52, ack 12, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 23: FTP: 331 Password required
+19:45:18.961481 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [P.], seq 12:23, ack 52, win 63, options [nop,nop,TS val 4198933758 ecr 1289102227], length 11: FTP: PASS test
+19:45:18.961624 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [P.], seq 52:67, ack 23, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 15: FTP: 230 Logged in
+19:45:18.961691 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [P.], seq 23:31, ack 67, win 63, options [nop,nop,TS val 4198933758 ecr 1289102227], length 8: FTP: TYPE I
+19:45:18.961787 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [P.], seq 67:81, ack 31, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 14: FTP: 200 Type set
+19:45:18.961879 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [P.], seq 31:58, ack 81, win 63, options [nop,nop,TS val 4198933758 ecr 1289102227], length 27: FTP: PORT 192,168,1,10,165,243
+19:45:18.962056 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [P.], seq 81:110, ack 58, win 64, options [nop,nop,TS val 1289102228 ecr 4198933758], length 29: FTP: 200 PORT command successful
+19:45:18.962116 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [P.], seq 58:73, ack 110, win 63, options [nop,nop,TS val 4198933759 ecr 1289102228], length 15: FTP: RETR file.txt
+19:45:18.962494 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [P.], seq 110:142, ack 73, win 64, options [nop,nop,TS val 1289102228 ecr 4198933759], length 32: FTP: 425 Can't open data connection
+19:45:18.962931 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [F.], seq 73, ack 142, win 63, options [nop,nop,TS val 4198933759 ecr 1289102228], length 0
+19:45:18.963065 IP 203.0.113.2.21 > 192.168.1.10.34986: Flags [F.], seq 142, ack 74, win 64, options [nop,nop,TS val 1289102229 ecr 4198933759], length 0
+19:45:18.963078 IP 192.168.1.10.34986 > 203.0.113.2.21: Flags [.], ack 143, win 63, options [nop,nop,TS val 4198933760 ecr 1289102229], length 0
+
+=== 06-ftp-active-noalg (wan side: tun-wan)
+19:45:18.959878 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [S], seq 3313435178, win 64240, options [mss 1460,sackOK,TS val 4198933756 ecr 0,nop,wscale 10], length 0
+19:45:18.959906 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [S.], seq 1377910570, ack 3313435179, win 65160, options [mss 1460,sackOK,TS val 1289102225 ecr 4198933756,nop,wscale 10], length 0
+19:45:18.960098 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [.], ack 1, win 63, options [nop,nop,TS val 4198933756 ecr 1289102225], length 0
+19:45:18.960892 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [P.], seq 1:29, ack 1, win 64, options [nop,nop,TS val 1289102226 ecr 4198933756], length 28: FTP: 220 tunnat test ftpd ready
+19:45:18.961181 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [.], ack 29, win 63, options [nop,nop,TS val 4198933758 ecr 1289102226], length 0
+19:45:18.961191 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [P.], seq 1:12, ack 29, win 63, options [nop,nop,TS val 4198933758 ecr 1289102226], length 11: FTP: USER test
+19:45:18.961197 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [.], ack 12, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 0
+19:45:18.961334 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [P.], seq 29:52, ack 12, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 23: FTP: 331 Password required
+19:45:18.961519 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [P.], seq 12:23, ack 52, win 63, options [nop,nop,TS val 4198933758 ecr 1289102227], length 11: FTP: PASS test
+19:45:18.961608 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [P.], seq 52:67, ack 23, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 15: FTP: 230 Logged in
+19:45:18.961701 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [P.], seq 23:31, ack 67, win 63, options [nop,nop,TS val 4198933758 ecr 1289102227], length 8: FTP: TYPE I
+19:45:18.961778 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [P.], seq 67:81, ack 31, win 64, options [nop,nop,TS val 1289102227 ecr 4198933758], length 14: FTP: 200 Type set
+19:45:18.961889 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [P.], seq 31:58, ack 81, win 63, options [nop,nop,TS val 4198933758 ecr 1289102227], length 27: FTP: PORT 192,168,1,10,165,243
+19:45:18.962046 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [P.], seq 81:110, ack 58, win 64, options [nop,nop,TS val 1289102228 ecr 4198933758], length 29: FTP: 200 PORT command successful
+19:45:18.962135 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [P.], seq 58:73, ack 110, win 63, options [nop,nop,TS val 4198933759 ecr 1289102228], length 15: FTP: RETR file.txt
+19:45:18.962478 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [P.], seq 110:142, ack 73, win 64, options [nop,nop,TS val 1289102228 ecr 4198933759], length 32: FTP: 425 Can't open data connection
+19:45:18.962953 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [F.], seq 73, ack 142, win 63, options [nop,nop,TS val 4198933759 ecr 1289102228], length 0
+19:45:18.963042 IP 203.0.113.2.21 > 203.0.113.1.40001: Flags [F.], seq 142, ack 74, win 64, options [nop,nop,TS val 1289102229 ecr 4198933759], length 0
+19:45:18.963096 IP 203.0.113.1.40001 > 203.0.113.2.21: Flags [.], ack 143, win 63, options [nop,nop,TS val 4198933760 ecr 1289102229], length 0
+

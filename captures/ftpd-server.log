@@ -1,0 +1,15 @@
+connection from 203.0.113.2:33162
+connection from 203.0.113.1:40000
+<- USER test
+<- PASS test
+<- TYPE I
+<- PORT 203,0,113,1,178,45
+<- RETR file.txt
+<- QUIT
+connection from 203.0.113.1:40001
+<- USER test
+<- PASS test
+<- TYPE I
+<- PORT 192,168,1,10,165,243
+<- RETR file.txt
+data connection failed: [Errno 101] Network unreachable
