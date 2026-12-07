@@ -35,6 +35,9 @@ make                 # tunnat, natctl, netcfg
 make test            # teste unitare (fără drepturi de root)
 sudo make integration    # 28 de teste cu trafic real prin gateway, în network namespaces
 sudo scripts/bench.sh    # măsurători de performanță -> results/*.csv
+sudo scripts/compare.sh  # tunnat vs NAT-ul din kernel (iptables) -> results/compare*.{csv,txt}
+sudo scripts/capture.sh  # capturi pcapng pe ambele laturi, 6 scenarii -> captures/
+sudo scripts/demo.sh     # demonstrația ghidată pentru susținere (Enter între pași)
 ```
 
 Cerințe: Linux cu `/dev/net/tun`, gcc, make, Python 3 și curl (pentru teste). `iproute2` este
